@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Platforme De Gestion Des Services Hôspitaliers</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .header {
+            background: linear-gradient(rgba(44, 62, 80, 0.7), rgba(52, 152, 219, 0.7)), 
+                url('https://www.mapitdrc.com/assets/img/hospital-management-software-in-drc.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: white;
+            padding: 60px 20px;              
+            text-align: center;
+            margin-bottom: 20px;
+            min-height: 300px;               
+            display: flex;
+            flex-direction: column;
+            
+            position: relative;
+        }
+        section:first-child {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+        
+        .top-bar {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .search-toggle {
+            position: relative;
+        }
+        
+        .search-icon-toggle {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            filter: brightness(0) invert(1);
+        }
+        
+        #menuRecherche {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        #menuRecherche input {
+            padding: 8px 12px;
+            width: 250px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+        }
+        
+        .user-menu {
+            position: relative;
+        }
+        
+        .user-icon {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            filter: brightness(0) invert(1);
+        }
+        
+        #menuUser {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: none;
+            min-width: 180px;
+        }
+        
+        #menuUser a {
+            display: block;
+            color: #333;
+            text-decoration: none;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+        
+        #menuUser a:last-child {
+            border-bottom: none;
+        }
+        
+        #menuUser a:hover {
+            color: #3498db;
+        }
+        
+        .header-image { 
+            width: 80px; 
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            border: 3px solid white;
+        }
+        .access-section {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.access-section h2 {
+    margin-bottom: 30px;
+    color: #2c3e50;
+    font-size: 1.8em;
+}
+
+.access-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.access-button {
+    background-color: #3498db;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    min-width: 180px;
+    transition: background-color 0.3s;
+}
+
+.access-button:hover {
+    background-color: #2980b9;
+}
+        
+        .header h1{
+            margin-bottom: 15px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .header p{
+            margin-bottom: 25px;
+            font-size: 1.2em;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        section {
+            padding: 40px 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .btn-espace {
+    display: inline-block;
+    background: #3498db;
+    color: white;
+    padding: 12px 25px;
+    margin: 0 10px;
+    text-align: center;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 16px;
+}
+        
+        section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.8em;
+        }
+        
+        section button {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            margin: 0 10px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s;
+        }
+        
+        section button:hover {
+            background-color: #2980b9;
+        }
+        
+        section div {
+            background-color: #f8f9fa;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        section h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        section h4 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        section div h3 {
+            color: #e74c3c;
+        }
+        
+        .footer-container {
+    background-color: #2c3e50;
+    color: white;
+    padding: 40px 20px;
+    margin-top: 40px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 300px;
+}
+
+.contact-title {
+    color: #3498db;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+.contact-info {
+    line-height: 1.8;
+}
+
+.contact-info p {
+    margin: 8px 0;
+}
+
+.copyright-section {
+    text-align: right;
+}
+
+.copyright-main {
+    margin-bottom: 15px;
+}
+
+.copyright-main p {
+    margin: 5px 0;
+}
+
+.copyright-details {
+    border-top: 1px solid #34495e;
+    padding-top: 15px;
+}
+
+.copyright-details p {
+    margin: 5px 0;
+    color: #bdc3c7;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 30px auto 0;
+    border-top: 1px solid #34495e;
+    padding-top: 20px;
+    text-align: center;
+    color: #bdc3c7;
+}
+    </style>
+</head>
+<body> 
+    <header class="header">
+        <div class="top-bar">
+            <div class="search-toggle">
+                <img src="https://cdn-icons-png.flaticon.com/512/54/54481.png" alt="Rechercher" class="search-icon-toggle" onclick="rechercher()">
+                <div id="menuRecherche">
+                    <input type="text" placeholder="Rechercher...">
+                </div>
+            </div>
+            
+            <div class="user-menu">
+                <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="Utilisateur" class="user-icon" onclick="utilisateur()">
+                <div id="menuUser">
+                    <a href="login.php">Se connecter</a>
+                    <a href="register.html">Creer un compte</a>
+                    <a href="#">Deconnexion</a>
+                </div>
+            </div>
+        </div>
+        
+        <img src="https://www.mapitdrc.com/assets/img/hospital-management-software-in-drc.jpg" alt="Système de gestion hospitalière" class="header-image">
+        <h1>Platforme De Gestion Des Services Hospitaliers</h1>
+        <p>Une plateforme intuitive pour gerer les rendez-vous, consulter les dossiers et faciliter la communication entre les patients et le personnel medical</p>
+    </header>
+    
+    <section class="access-section">
+        <h2>Acceder a votre espace</h2>
+        <div class="access-buttons">
+            <button onclick="window.location.href='patient.php'">Espace Patient</button>
+<button onclick="window.location.href='medecin.php'">Espace Medecin</button>
+<button onclick="window.location.href='admin.php'">Espace Administrateur</button>
+        </div>
+    </section>
+    
+    <section>
+        <h2>Nos Services</h2>
+        <div>
+            <h3>Prise de Rendez-vous</h3>
+            <p>Prenez rendez-vous en ligne avec nos specialistes</p>
+        </div>
+        <div>
+            <h3> Dossiers Médicaux</h3>
+            <p>Consultez votre historique medical en toute securite</p>
+        </div>
+        <div>
+            <h3>Prescriptions</h3>
+            <p>Accedez à vos prescriptions medicales</p>
+        </div>
+    </section>
+    
+    <section>
+        <div>
+            <h3>Urgences</h3>
+            <p>Services d'Urgences Disponible 24/24 et 7j/7</p>
+            <p><strong>Numero de Telephone:</strong> 73 234 567</p>
+            <p><strong>Adresse:</strong> Rue de la Sante, Tunis</p>
+        </div>
+    </section>
+    
+    <section>
+        <h2>Notre Equipe Medicale</h2>
+        <div>
+            <h4>Dr. Ahmed Ben Salah</h4>
+            <p>Cardiologie</p>
+        </div>
+        <div>
+            <h4>Dr. Marie Dupont</h4>
+            <p>Pediatrie</p>
+        </div>
+        <div>
+            <h4>Dr. Khaled Jlassi</h4>
+            <p>Chirurgie</p>
+        </div>
+    </section>
+    <footer class="footer-container">
+        <div class="footer-content">
+
+            <div class="footer-section">
+                <h3 class="contact-title">Contactez-nous</h3>
+                <div class="contact-info">
+                    <p><strong>Email :</strong> contact@hopital.tn</p>
+                    <p><strong>Téléphone :</strong> 70 123 456</p>
+                    <p><strong>Horaires :</strong> Lundi - Vendredi, 8h00 - 18h00</p>
+                </div>
+            </div>
+    
+            <div class="footer-section copyright-section">
+                <div class="copyright-main">
+                    <p style="font-weight: bold;">© 2024 Hôpital Saint-Louis</p>
+                    <p>Tous droits réservés</p>
+                </div>
+                <div class="copyright-details">
+                    <p style="font-style: italic;">Plateforme de Gestion Hospitalière</p>
+                    <p>Version 1.0</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p style="margin: 0;">Système de gestion médicale sécurisé</p>
+        </div>
+    </footer>
+    <script>
+        function rechercher() {
+            const recherche = document.getElementById('menuRecherche');
+            const user = document.getElementById('menuUser');
+            
+            if (recherche.style.display === 'block') {
+                recherche.style.display = 'none';
+            } else {
+                recherche.style.display = 'block';
+            }
+            user.style.display = 'none';
+        }
+        
+        function utilisateur() {
+            const user = document.getElementById('menuUser');
+            const recherche = document.getElementById('menuRecherche');
+            
+            if (user.style.display === 'block') {
+                user.style.display = 'none';
+            } else {
+                user.style.display = 'block';
+            }
+            recherche.style.display = 'none';
+        }
+        </script>
+
+</body>   
+</html>
